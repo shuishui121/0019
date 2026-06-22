@@ -11,7 +11,7 @@ import (
 	"ximi-community/internal/repository"
 	"ximi-community/pkg/sensitive"
 
-	"github.com/redis/go-redis/v9"
+	_ "github.com/redis/go-redis/v9"
 )
 
 type PostService struct {
@@ -58,7 +58,7 @@ func (s *PostService) GetPostList(page, pageSize int, operaType string, postType
 		Total: total,
 	}
 	cacheJSON, _ := json.Marshal(cacheData)
-	config.RedisClient.SetEX(ctx, cacheKey, cacheJSON, 60*time.Second)
+	config.RedisClient.Set(ctx, cacheKey, cacheJSON, 60*time.Second)
 
 	return posts, total, nil
 }

@@ -1,19 +1,21 @@
-FROM golang:1.21-alpine AS builder
+FROM golang:1.22-alpine AS builder
 
 WORKDIR /app
 
+ENV GOPROXY=https://goproxy.cn,direct
+ENV GO111MODULE=on
+
 RUN apk add --no-cache git
 
-COPY go.mod go.sum ./
-RUN go mod download
-
 COPY . .
+
+RUN go mod tidy
 
 RUN CGO_ENABLED=0 GOOS=linux go build -o ximi-server ./cmd/server
 
 FROM alpine:latest
 
-RUN apk add --no-cache tzdata
+RUN apk add --no-cache tzdata ca-certificates wget
 ENV TZ=Asia/Shanghai
 
 WORKDIR /app

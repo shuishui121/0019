@@ -11,6 +11,41 @@ func NewUserRepository() *UserRepository {
 	return &UserRepository{}
 }
 
+func (r *UserRepository) Create(user *model.User) error {
+	return config.DB.Create(user).Error
+}
+
+func (r *UserRepository) Update(user *model.User) error {
+	return config.DB.Save(user).Error
+}
+
+func (r *UserRepository) GetByID(id uint) (*model.User, error) {
+	var user model.User
+	err := config.DB.First(&user, id).Error
+	if err != nil {
+		return nil, err
+	}
+	return &user, nil
+}
+
+func (r *UserRepository) GetByUsername(username string) (*model.User, error) {
+	var user model.User
+	err := config.DB.Where("username = ?", username).First(&user).Error
+	if err != nil {
+		return nil, err
+	}
+	return &user, nil
+}
+
+func (r *UserRepository) ExistsByUsername(username string) (bool, error) {
+	var count int64
+	err := config.DB.Model(&model.User{}).Where("username = ?", username).Count(&count).Error
+	if err != nil {
+		return false, err
+	}
+	return count > 0, nil
+}
+
 func (r *UserRepository) GetUserByID(id uint) (*model.User, error) {
 	var user model.User
 	err := config.DB.First(&user, id).Error

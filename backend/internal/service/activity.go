@@ -177,7 +177,7 @@ func (s *ActivityService) JoinActivity(userID, activityID uint, remark string) e
 }
 
 func (s *ActivityService) QuitActivity(userID, activityID uint) error {
-	activity, err := s.activityRepo.GetByID(activityID)
+	_, err := s.activityRepo.GetByID(activityID)
 	if err != nil {
 		return errors.New("活动不存在")
 	}

@@ -67,7 +67,7 @@ func (s *TicketService) GetShowList(page, pageSize int, operaType string, startT
 		Total: total,
 	}
 	cacheJSON, _ := json.Marshal(cacheData)
-	config.RedisClient.SetEX(ctx, cacheKey, cacheJSON, 30*time.Second)
+	config.RedisClient.Set(ctx, cacheKey, cacheJSON, 30*time.Second)
 
 	return shows, total, nil
 }
@@ -141,7 +141,7 @@ func (s *TicketService) CreateOrder(userID uint, showID uint, seatIDs []uint) (*
 			return nil, errors.New("座位不属于该演出")
 		}
 		if seat.Status == 1 {
-			return nil, fmt.Sprintf("座位%s已售出", seat.SeatNo)
+			return nil, fmt.Errorf("座位%s已售出", seat.SeatNo)
 		}
 	}
 
