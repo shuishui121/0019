@@ -75,22 +75,25 @@ type Order struct {
 }
 
 type Post struct {
-	ID          uint      `gorm:"primaryKey" json:"id"`
-	UserID      uint      `gorm:"not null;index" json:"user_id"`
-	User        User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
-	Title       string    `gorm:"size:200;not null" json:"title"`
-	Content     string    `gorm:"type:text;not null" json:"content"`
-	OperaType   string    `gorm:"size:50;index" json:"opera_type"`
-	PostType    int       `gorm:"default:0;index" json:"post_type"`
-	AudioURL    string    `gorm:"size:255" json:"audio_url"`
-	AudioDuration int     `gorm:"default:0" json:"audio_duration"`
-	Images      string    `gorm:"size:1000" json:"images"`
-	ViewCount   int       `gorm:"default:0;index" json:"view_count"`
-	LikeCount   int       `gorm:"default:0" json:"like_count"`
-	CommentCount int      `gorm:"default:0" json:"comment_count"`
-	Status      int       `gorm:"default:1;index" json:"status"`
-	CreatedAt   time.Time `gorm:"index" json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID            uint      `gorm:"primaryKey" json:"id"`
+	UserID        uint      `gorm:"not null;index" json:"user_id"`
+	User          User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	Title         string    `gorm:"size:200;not null" json:"title"`
+	Content       string    `gorm:"type:text;not null" json:"content"`
+	OperaType     string    `gorm:"size:50;index" json:"opera_type"`
+	PostType      int       `gorm:"default:0;index" json:"post_type"`
+	AudioURL      string    `gorm:"size:255" json:"audio_url"`
+	AudioDuration int       `gorm:"default:0" json:"audio_duration"`
+	Images        string    `gorm:"size:1000" json:"images"`
+	ViewCount     int       `gorm:"default:0;index" json:"view_count"`
+	LikeCount     int       `gorm:"default:0" json:"like_count"`
+	CommentCount  int       `gorm:"default:0" json:"comment_count"`
+	RewardCount   int       `gorm:"default:0" json:"reward_count"`
+	RewardAmount  float64   `gorm:"default:0" json:"reward_amount"`
+	NFTContract   string    `gorm:"size:100;index" json:"nft_contract"`
+	Status        int       `gorm:"default:1;index" json:"status"`
+	CreatedAt     time.Time `gorm:"index" json:"created_at"`
+	UpdatedAt     time.Time `json:"updated_at"`
 }
 
 type Comment struct {
@@ -165,18 +168,170 @@ type ActivityParticipant struct {
 }
 
 type UserWork struct {
+	ID           uint      `gorm:"primaryKey" json:"id"`
+	UserID       uint      `gorm:"not null;index" json:"user_id"`
+	Title        string    `gorm:"size:200" json:"title"`
+	Description  string    `gorm:"size:500" json:"description"`
+	OperaType    string    `gorm:"size:50" json:"opera_type"`
+	AudioURL     string    `gorm:"size:255" json:"audio_url"`
+	Duration     int       `gorm:"default:0" json:"duration"`
+	PlayCount    int       `gorm:"default:0" json:"play_count"`
+	LikeCount    int       `gorm:"default:0" json:"like_count"`
+	RewardCount  int       `gorm:"default:0" json:"reward_count"`
+	RewardAmount float64   `gorm:"default:0" json:"reward_amount"`
+	NFTContract  string    `gorm:"size:100;index" json:"nft_contract"`
+	Status       int       `gorm:"default:1" json:"status"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
+}
+
+type UserWallet struct {
+	ID            uint      `gorm:"primaryKey" json:"id"`
+	UserID        uint      `gorm:"not null;uniqueIndex" json:"user_id"`
+	User          User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	Balance       float64   `gorm:"default:0" json:"balance"`
+	TotalIncome   float64   `gorm:"default:0" json:"total_income"`
+	TotalExpense  float64   `gorm:"default:0" json:"total_expense"`
+	WalletAddress string    `gorm:"size:100;uniqueIndex" json:"wallet_address"`
+	Status        int       `gorm:"default:1" json:"status"`
+	CreatedAt     time.Time `json:"created_at"`
+	UpdatedAt     time.Time `json:"updated_at"`
+}
+
+type RewardOrder struct {
+	ID             uint      `gorm:"primaryKey" json:"id"`
+	OrderNo        string    `gorm:"size:32;uniqueIndex;not null" json:"order_no"`
+	UserID         uint      `gorm:"not null;index" json:"user_id"`
+	User           User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	AuthorID       uint      `gorm:"not null;index" json:"author_id"`
+	Author         User      `gorm:"foreignKey:AuthorID" json:"author,omitempty"`
+	TargetType     int       `gorm:"not null;index" json:"target_type"`
+	TargetID       uint      `gorm:"not null;index" json:"target_id"`
+	Amount         float64   `gorm:"not null;default:0" json:"amount"`
+	AuthorShare    float64   `gorm:"default:0" json:"author_share"`
+	CommunityShare float64   `gorm:"default:0" json:"community_share"`
+	PayChannel     string    `gorm:"size:20;index" json:"pay_channel"`
+	Status         int       `gorm:"default:0;index" json:"status"`
+	PayTime        *time.Time `json:"pay_time"`
+	TransactionID  string    `gorm:"size:100" json:"transaction_id"`
+	NFTCreated     bool      `gorm:"default:false" json:"nft_created"`
+	CreatedAt      time.Time `gorm:"index" json:"created_at"`
+	UpdatedAt      time.Time `json:"updated_at"`
+}
+
+type NFTCollection struct {
+	ID              uint      `gorm:"primaryKey" json:"id"`
+	ContractAddress string    `gorm:"size:100;uniqueIndex;not null" json:"contract_address"`
+	TargetType      int       `gorm:"not null;index" json:"target_type"`
+	TargetID        uint      `gorm:"not null;index" json:"target_id"`
+	OperaType       string    `gorm:"size:50;index" json:"opera_type"`
+	Name            string    `gorm:"size:200;not null" json:"name"`
+	Description     string    `gorm:"size:500" json:"description"`
+	ImageURL        string    `gorm:"size:255" json:"image_url"`
+	TokenID         string    `gorm:"size:100;uniqueIndex" json:"token_id"`
+	TotalSupply     int       `gorm:"default:0" json:"total_supply"`
+	MintedCount     int       `gorm:"default:0" json:"minted_count"`
+	ChainID         string    `gorm:"size:50" json:"chain_id"`
+	Status          int       `gorm:"default:1" json:"status"`
+	CreatedAt       time.Time `json:"created_at"`
+	UpdatedAt       time.Time `json:"updated_at"`
+}
+
+type NFTItem struct {
+	ID              uint      `gorm:"primaryKey" json:"id"`
+	CollectionID    uint      `gorm:"not null;index" json:"collection_id"`
+	Collection      NFTCollection `gorm:"foreignKey:CollectionID" json:"collection,omitempty"`
+	TokenID         string    `gorm:"size:100;index" json:"token_id"`
+	UserID          uint      `gorm:"not null;index" json:"user_id"`
+	User            User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	RewardOrderID   uint      `gorm:"index" json:"reward_order_id"`
+	TokenURI        string    `gorm:"size:500" json:"token_uri"`
+	TxHash          string    `gorm:"size:100;uniqueIndex" json:"tx_hash"`
+	BlockNumber     uint64    `gorm:"default:0" json:"block_number"`
+	MintTime        *time.Time `json:"mint_time"`
+	SerialNumber    int       `gorm:"default:0" json:"serial_number"`
+	IsTransferable  bool      `gorm:"default:true" json:"is_transferable"`
+	Status          int       `gorm:"default:1;index" json:"status"`
+	CreatedAt       time.Time `json:"created_at"`
+	UpdatedAt       time.Time `json:"updated_at"`
+}
+
+type NFTTransfer struct {
+	ID            uint      `gorm:"primaryKey" json:"id"`
+	NFTItemID     uint      `gorm:"not null;index" json:"nft_item_id"`
+	NFTItem       NFTItem   `gorm:"foreignKey:NFTItemID" json:"nft_item,omitempty"`
+	FromUserID    uint      `gorm:"not null;index" json:"from_user_id"`
+	FromUser      User      `gorm:"foreignKey:FromUserID" json:"from_user,omitempty"`
+	ToUserID      uint      `gorm:"not null;index" json:"to_user_id"`
+	ToUser        User      `gorm:"foreignKey:ToUserID" json:"to_user,omitempty"`
+	TxHash        string    `gorm:"size:100;uniqueIndex" json:"tx_hash"`
+	BlockNumber   uint64    `gorm:"default:0" json:"block_number"`
+	TransferTime  *time.Time `json:"transfer_time"`
+	Status        int       `gorm:"default:1" json:"status"`
+	CreatedAt     time.Time `json:"created_at"`
+	UpdatedAt     time.Time `json:"updated_at"`
+}
+
+type WalletTransaction struct {
+	ID            uint      `gorm:"primaryKey" json:"id"`
+	UserID        uint      `gorm:"not null;index" json:"user_id"`
+	User          User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	Type          int       `gorm:"not null;index" json:"type"`
+	Amount        float64   `gorm:"not null;default:0" json:"amount"`
+	BalanceBefore float64   `gorm:"default:0" json:"balance_before"`
+	BalanceAfter  float64   `gorm:"default:0" json:"balance_after"`
+	RelatedID     uint      `gorm:"index" json:"related_id"`
+	RelatedType   string    `gorm:"size:50" json:"related_type"`
+	Description   string    `gorm:"size:200" json:"description"`
+	Status        int       `gorm:"default:1" json:"status"`
+	CreatedAt     time.Time `gorm:"index" json:"created_at"`
+}
+
+type CommunityFund struct {
 	ID          uint      `gorm:"primaryKey" json:"id"`
-	UserID      uint      `gorm:"not null;index" json:"user_id"`
-	Title       string    `gorm:"size:200" json:"title"`
+	TotalAmount float64   `gorm:"default:0" json:"total_amount"`
+	UsedAmount  float64   `gorm:"default:0" json:"used_amount"`
+	Balance     float64   `gorm:"default:0" json:"balance"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+type FundRecord struct {
+	ID          uint      `gorm:"primaryKey" json:"id"`
+	Amount      float64   `gorm:"not null;default:0" json:"amount"`
+	Type        int       `gorm:"not null;index" json:"type"`
+	RelatedID   uint      `gorm:"index" json:"related_id"`
 	Description string    `gorm:"size:500" json:"description"`
-	OperaType   string    `gorm:"size:50" json:"opera_type"`
-	AudioURL    string    `gorm:"size:255" json:"audio_url"`
-	Duration    int       `gorm:"default:0" json:"duration"`
-	PlayCount   int       `gorm:"default:0" json:"play_count"`
-	LikeCount   int       `gorm:"default:0" json:"like_count"`
+	CreatedAt   time.Time `gorm:"index" json:"created_at"`
+}
+
+type ExchangeItem struct {
+	ID          uint      `gorm:"primaryKey" json:"id"`
+	Name        string    `gorm:"size:200;not null" json:"name"`
+	Description string    `gorm:"size:500" json:"description"`
+	ImageURL    string    `gorm:"size:255" json:"image_url"`
+	OperaType   string    `gorm:"size:50;index" json:"opera_type"`
+	RequiredNFT int       `gorm:"default:10" json:"required_nft"`
+	Stock       int       `gorm:"default:0" json:"stock"`
 	Status      int       `gorm:"default:1" json:"status"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+type ExchangeOrder struct {
+	ID            uint      `gorm:"primaryKey" json:"id"`
+	OrderNo       string    `gorm:"size:32;uniqueIndex;not null" json:"order_no"`
+	UserID        uint      `gorm:"not null;index" json:"user_id"`
+	User          User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	ItemID        uint      `gorm:"not null;index" json:"item_id"`
+	Item          ExchangeItem `gorm:"foreignKey:ItemID" json:"item,omitempty"`
+	OperaType     string    `gorm:"size:50" json:"opera_type"`
+	ConsumedNFTs  string    `gorm:"type:text" json:"consumed_nfts"`
+	ReceiverName  string    `gorm:"size:50" json:"receiver_name"`
+	ReceiverPhone string    `gorm:"size:20" json:"receiver_phone"`
+	Address       string    `gorm:"size:500" json:"address"`
+	Status        int       `gorm:"default:0;index" json:"status"`
+	CreatedAt     time.Time `gorm:"index" json:"created_at"`
+	UpdatedAt     time.Time `json:"updated_at"`
 }
 
 type WatchedShow struct {

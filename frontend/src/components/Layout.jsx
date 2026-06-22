@@ -36,6 +36,7 @@ function Layout() {
     { path: '/shows', label: '演出', icon: '🎭' },
     { path: '/posts', label: '社区', icon: '💬' },
     { path: '/activities', label: '约伴', icon: '👥' },
+    { path: '/nfts/leaderboard', label: '排行', icon: '🏆' },
   ]
 
   const isActive = (path) => {
@@ -88,6 +89,10 @@ function Layout() {
                     <Link to="/user/works" onClick={() => setMobileMenuOpen(false)}>我的作品</Link>
                     <Link to="/user/watched" onClick={() => setMobileMenuOpen(false)}>看过的戏</Link>
                     <Link to="/my/tickets" onClick={() => setMobileMenuOpen(false)}>我的票夹</Link>
+                    <hr />
+                    <Link to="/user/nfts" onClick={() => setMobileMenuOpen(false)}>🎁 我的藏品</Link>
+                    <Link to="/wallet" onClick={() => setMobileMenuOpen(false)}>💰 我的钱包</Link>
+                    <Link to="/exchange" onClick={() => setMobileMenuOpen(false)}>🎁 周边兑换</Link>
                     <hr />
                     <button onClick={handleLogout} className="logout-btn">退出登录</button>
                   </div>

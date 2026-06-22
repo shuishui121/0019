@@ -20,6 +20,9 @@ func main() {
 	ticketService := service.NewTicketService()
 	ticketService.InitData()
 
+	nftService := service.NewNFTService()
+	_ = nftService.InitExchangeItems()
+
 	r := gin.Default()
 
 	r.Use(middleware.CORS())
@@ -41,6 +44,12 @@ func main() {
 
 	userHandler := handler.NewUserHandler()
 	userHandler.RegisterRoutes(api)
+
+	rewardHandler := handler.NewRewardHandler()
+	rewardHandler.RegisterRoutes(api)
+
+	nftHandler := handler.NewNFTHandler()
+	nftHandler.RegisterRoutes(api)
 
 	r.Static("/uploads", "./uploads")
 

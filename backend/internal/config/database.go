@@ -46,6 +46,16 @@ func InitDB() {
 		&model.WatchedShow{},
 		&model.PostLike{},
 		&model.DailyStats{},
+		&model.UserWallet{},
+		&model.RewardOrder{},
+		&model.NFTCollection{},
+		&model.NFTItem{},
+		&model.NFTTransfer{},
+		&model.WalletTransaction{},
+		&model.CommunityFund{},
+		&model.FundRecord{},
+		&model.ExchangeItem{},
+		&model.ExchangeOrder{},
 	)
 	if err != nil {
 		log.Fatalf("Failed to migrate database: %v", err)

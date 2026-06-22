@@ -1,0 +1,15 @@
+.reward-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.reward-icon {
+  font-size: 14px;
+}
+
+.reward-text {
+  font-weight: 500;
+}

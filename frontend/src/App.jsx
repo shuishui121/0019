@@ -20,6 +20,11 @@ import Register from './pages/auth/Register.jsx'
 import Messages from './pages/user/Messages.jsx'
 import MyWorks from './pages/user/MyWorks.jsx'
 import WatchedShows from './pages/user/WatchedShows.jsx'
+import MyNFTs from './pages/nft/MyNFTs.jsx'
+import NFTDetail from './pages/nft/NFTDetail.jsx'
+import NFTLeaderboard from './pages/nft/NFTLeaderboard.jsx'
+import Wallet from './pages/wallet/Wallet.jsx'
+import ExchangeCenter from './pages/nft/ExchangeCenter.jsx'
 
 function App() {
   return (
@@ -43,6 +48,11 @@ function App() {
         <Route path="user/messages" element={<Messages />} />
         <Route path="user/works" element={<MyWorks />} />
         <Route path="user/watched" element={<WatchedShows />} />
+        <Route path="user/nfts" element={<MyNFTs />} />
+        <Route path="nfts/:id" element={<NFTDetail />} />
+        <Route path="nfts/leaderboard" element={<NFTLeaderboard />} />
+        <Route path="wallet" element={<Wallet />} />
+        <Route path="exchange" element={<ExchangeCenter />} />
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />

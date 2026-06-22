@@ -77,3 +77,29 @@ export const statsApi = {
   getDailyStats: (params) => request.get('/stats/daily', { params }),
   getSummaryStats: () => request.get('/stats/summary'),
 }
+
+export const rewardApi = {
+  createReward: (data) => request.post('/rewards/create', data),
+  paymentNotify: (data) => request.post('/rewards/notify', data),
+  simulatePay: (orderId) => request.post(`/rewards/${orderId}/simulate-pay`),
+  getMyRewards: (params) => request.get('/rewards/sent', { params }),
+  getReceivedRewards: (params) => request.get('/rewards/received', { params }),
+  getRewardStats: (params) => request.get('/rewards/stats', { params }),
+}
+
+export const nftApi = {
+  getMyNFTs: (params) => request.get('/nfts/my', { params }),
+  getNFTStats: () => request.get('/nfts/stats'),
+  getNFTDetail: (id) => request.get(`/nfts/${id}`),
+  getNFTLeaderboard: (params) => request.get('/nfts/leaderboard', { params }),
+  transferNFT: (id, data) => request.post(`/nfts/${id}/transfer`, data),
+  getTransferHistory: (id, params) => request.get(`/nfts/${id}/history`, { params }),
+  getExchangeItems: (params) => request.get('/nfts/exchange/items', { params }),
+  exchangeNFTs: (data) => request.post('/nfts/exchange', data),
+  getExchangeOrders: (params) => request.get('/nfts/exchange/orders', { params }),
+}
+
+export const walletApi = {
+  getWallet: () => request.get('/wallet'),
+  getTransactions: (params) => request.get('/wallet/transactions', { params }),
+}

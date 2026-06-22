@@ -3,8 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import 'dayjs/locale/zh-cn'
-import { postApi, userApi } from '../../api/index.js'
+import { postApi, userApi, rewardApi } from '../../api/index.js'
 import useAuthStore from '../../store/useAuthStore.js'
+import RewardButton from '../../components/RewardButton.jsx'
 import './PostDetail.css'
 
 dayjs.extend(relativeTime)
@@ -28,11 +29,24 @@ function PostDetail() {
   const [audioProgress, setAudioProgress] = useState(0)
   const audioRef = useRef(null)
   const commentsEndRef = useRef(null)
+  const [rewardCount, setRewardCount] = useState(0)
+  const [rewardAmount, setRewardAmount] = useState(0)
 
   useEffect(() => {
     fetchPostDetail()
     fetchComments()
+    fetchRewardStats()
   }, [id])
+
+  const fetchRewardStats = async () => {
+    try {
+      const data = await rewardApi.getRewardStats({ target_type: 1, target_id: id })
+      setRewardCount(data?.count || 0)
+      setRewardAmount(data?.total_amount || 0)
+    } catch (e) {
+      console.error('获取打赏统计失败', e)
+    }
+  }
 
   useEffect(() => {
     if (audioRef.current) {
@@ -290,10 +304,24 @@ function PostDetail() {
             <span className="action-icon">💬</span>
             <span className="action-text">{commentCount}</span>
           </button>
+          <div className="action-btn">
+            <span className="action-icon">🎁</span>
+            <span className="action-text">
+              {rewardCount}人打赏 · ¥{Number(rewardAmount).toFixed(2)}
+            </span>
+          </div>
           <button className="action-btn" onClick={handleShare}>
             <span className="action-icon">📤</span>
             <span className="action-text">分享</span>
           </button>
+        </div>
+
+        <div className="reward-section">
+          <RewardButton
+            postId={Number(id)}
+            targetType={1}
+            onSuccess={fetchRewardStats}
+          />
         </div>
       </div>
 
